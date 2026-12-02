@@ -32,3 +32,7 @@ docker exec pm uv run pytest
 ```
 
 Live AI tests: `docker exec pm uv run pytest -m live`, and set `LIVE_AI=1` before the frontend test script.
+
+## Deploy
+
+`render.yaml` deploys the Docker image to Render (free plan). The SQLite board resets when the service restarts.
