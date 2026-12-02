@@ -8,6 +8,7 @@ from starlette.middleware.sessions import SessionMiddleware
 
 from app import ai, db
 from app.board import Board
+from app.chat import Message, apply_operations, build_messages
 
 STATIC_DIR = Path(__file__).parent / "static"
 USERNAME = "user"
@@ -66,9 +67,24 @@ def write_board(board: Board, username: str = Depends(current_user)) -> Board:
     return board
 
 
-@app.post("/api/ai/test")
-def ai_test(username: str = Depends(current_user)):
-    return {"answer": ai.ask("What is 2+2? Reply with just the number.")}
+class ChatRequest(BaseModel):
+    message: str
+    history: list[Message] = []
+
+
+class ChatResponse(BaseModel):
+    reply: str
+    board: Board
+
+
+@app.post("/api/chat")
+def chat(request: ChatRequest, username: str = Depends(current_user)) -> ChatResponse:
+    board = db.get_board(username)
+    result = ai.chat(build_messages(board, request.message, request.history))
+    if result.operations:
+        board = apply_operations(board, result.operations)
+        db.save_board(username, board)
+    return ChatResponse(reply=result.reply, board=board)
 
 
 app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")

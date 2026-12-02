@@ -112,11 +112,11 @@ Success: the live call returns 4 from the container.
 
 ## Part 9: AI with board context and Structured Outputs
 
-- [ ] `POST /api/chat` with `{message, history: [{role, content}]}`
-- [ ] System prompt explains the board and the operations; the user message includes the current board JSON
-- [ ] `response_format` JSON schema (strict): `{reply: string, operations: [{type: "create"|"update"|"move"|"delete", card_id, column_id, title, details, position}]}` (nullable fields where not used)
-- [ ] Apply operations to the board in order, validate, save; return `{reply, board}`. Invalid operations (unknown ids) are skipped and the reply is still returned.
-- [ ] Remove the `/api/ai/test` route
+- [x] `POST /api/chat` with `{message, history: [{role, content}]}`
+- [x] System prompt explains the board and the operations; the user message includes the current board JSON
+- [x] `response_format` JSON schema (strict): `{reply: string, operations: [{type: "create"|"update"|"move"|"delete", card_id, column_id, title, details, position}]}` (nullable fields where not used)
+- [x] Apply operations to the board in order, validate, save; return `{reply, board}`. Invalid operations (unknown ids) are skipped and the reply is still returned.
+- [x] Remove the `/api/ai/test` route
 
 Tests: pytest with a mocked AI response for each operation type, multiple operations in one response, no operations, invalid ids, history passed through; one live test asking the AI to add a card and checking the saved board.
 Success: chat requests change the stored board correctly.

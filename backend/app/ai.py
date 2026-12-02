@@ -2,6 +2,8 @@ import os
 
 from openai import OpenAI
 
+from app.chat import AIResponse
+
 MODEL = "gemini-flash-lite-latest"
 
 
@@ -17,3 +19,10 @@ def ask(prompt: str) -> str:
         model=MODEL, messages=[{"role": "user", "content": prompt}]
     )
     return response.choices[0].message.content
+
+
+def chat(messages: list[dict]) -> AIResponse:
+    response = get_client().chat.completions.parse(
+        model=MODEL, messages=messages, response_format=AIResponse
+    )
+    return response.choices[0].message.parsed
