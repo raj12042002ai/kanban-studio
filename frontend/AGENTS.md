@@ -5,7 +5,9 @@ NextJS 16 (App Router), React 19, TypeScript, Tailwind CSS 4. Drag and drop via 
 ## Structure
 
 - `src/app/layout.tsx` - root layout; loads Space Grotesk (display) and Manrope (body) fonts via `next/font/google`
-- `src/app/page.tsx` - renders `KanbanBoard` at `/`
+- `src/app/page.tsx` - client component; calls `/api/me` on load, shows `LoginForm` when signed out, else `KanbanBoard` with a logout handler
+- `src/lib/api.ts` - fetch helpers: `getMe`, `login`, `logout`
+- `src/components/LoginForm.tsx` - username/password form; shows an error on failed login
 - `src/app/globals.css` - Tailwind import and color tokens as CSS variables (`--accent-yellow`, `--primary-blue`, `--secondary-purple`, `--navy-dark`, `--gray-text`, plus surface/stroke/shadow)
 - `src/lib/kanban.ts` - data types (`Card`, `Column`, `BoardData`), `initialData` (5 columns, 8 cards), `moveCard` (pure reorder/move logic), `createId`
 - `src/components/KanbanBoard.tsx` - owns board state; handles drag start/end, column rename, add, edit and delete card; renders header, columns and `DragOverlay`
@@ -24,8 +26,8 @@ Column order is the `columns` array order; card order is each column's `cardIds`
 
 ## Tests
 
-- Unit (Vitest + Testing Library, jsdom): `src/lib/kanban.test.ts` (`moveCard`), `src/components/KanbanBoard.test.tsx` (render, rename, add/edit/remove card).
-- E2E (Playwright, Chromium): `tests/kanban.spec.ts` (load, add, edit, delete, drag, rename). Targets `BASE_URL` (default `http://127.0.0.1:8000`), i.e. the running container.
+- Unit (Vitest + Testing Library, jsdom): `src/lib/kanban.test.ts` (`moveCard`), `src/components/KanbanBoard.test.tsx` (render, rename, add/edit/remove card), `src/app/page.test.tsx` (login, error, logout; mocked fetch).
+- E2E (Playwright, Chromium): `tests/kanban.spec.ts` (signs in first; load, add, edit, delete, drag, rename), `tests/auth.spec.ts` (wrong password, session survives reload, logout). Targets `BASE_URL` (default `http://127.0.0.1:8000`), i.e. the running container.
 - Run both in Docker with `scripts/test-frontend.ps1` / `.sh` (app must be running).
 
 ## Test hooks
@@ -35,4 +37,4 @@ Column order is the `columns` array order; card order is each column's `cardIds`
 
 ## Known gaps vs requirements
 
-- No persistence, no sign in, no AI chat
+- No persistence, no AI chat

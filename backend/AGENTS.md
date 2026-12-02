@@ -9,6 +9,9 @@ FastAPI app managed with uv (Python 3.13). Runs in Docker on port 8000.
 ## Routes
 
 - `GET /api/health` - `{"status": "ok"}`
+- `POST /api/login` - `{username, password}`; hardcoded `user`/`password`; sets signed session cookie (Starlette `SessionMiddleware`, secret from `SESSION_SECRET`, dev default)
+- `POST /api/logout` - clears session
+- `GET /api/me` - `{username}` or 401. `current_user` dependency guards protected routes
 
 ## Tests
 

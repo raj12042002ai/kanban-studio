@@ -67,8 +67,8 @@ Success: `http://localhost:8000/` shows the Kanban board from the container; all
 
 ## Part 4: Fake user sign in
 
-- [ ] Backend: `POST /api/login` (checks `user`/`password`, sets session), `POST /api/logout`, `GET /api/me` (401 if not signed in). Session secret from env with a local default.
-- [ ] Frontend: on load call `/api/me`; show a login form if 401, else the board. Logout button in the header. Error message on bad credentials.
+- [x] Backend: `POST /api/login` (checks `user`/`password`, sets session), `POST /api/logout`, `GET /api/me` (401 if not signed in). Session secret from env with a local default.
+- [x] Frontend: on load call `/api/me`; show a login form if 401, else the board. Logout button in the header. Error message on bad credentials.
 
 Tests: pytest for login success/failure, logout, `/api/me` with and without session. Unit tests for login form and logout. E2E: wrong password shows error; correct login shows board; logout returns to login; reload keeps session.
 Success: board is only reachable after signing in; logout works.
