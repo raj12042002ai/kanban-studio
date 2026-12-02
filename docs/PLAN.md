@@ -95,9 +95,9 @@ Success: all backend tests pass in the container.
 
 ## Part 7: Frontend + Backend
 
-- [ ] `src/lib/api.ts`: `fetchBoard`, `saveBoard`
-- [ ] `KanbanBoard` loads the board from the API after sign in (loading state) and saves the full board after each change (move, add, edit, delete, rename)
-- [ ] Remove `initialData` from the frontend (default board now comes from the backend)
+- [x] `src/lib/api.ts`: `fetchBoard`, `saveBoard`
+- [x] `KanbanBoard` loads the board from the API after sign in (loading state) and saves the full board after each change (move, add, edit, delete, rename)
+- [x] Remove `initialData` from the frontend (default board now comes from the backend)
 
 Tests: unit tests with mocked `fetch` (loads, saves on each action). E2E: make each change, reload the page, change is still there; restart the container, change is still there.
 Success: the board is persistent per user.

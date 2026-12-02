@@ -24,7 +24,7 @@ App: http://localhost:8000
 
 ## Tests
 
-With the app running:
+With the app running (e2e tests reset the `user` board to the sample data):
 
 ```sh
 docker exec pm uv run pytest

@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import Home from "@/app/page";
+import { testBoard } from "@/test/board";
 
 const mockFetch = (signedIn: boolean) => {
   let session = signedIn;
@@ -15,6 +16,9 @@ const mockFetch = (signedIn: boolean) => {
       if (url === "/api/logout") {
         session = false;
         return { ok: true, json: async () => ({}) };
+      }
+      if (url === "/api/board") {
+        return { ok: true, json: async () => structuredClone(testBoard) };
       }
       return { ok: session, json: async () => ({ username: "user" }) };
     })
