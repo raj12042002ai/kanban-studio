@@ -75,11 +75,11 @@ Success: board is only reachable after signing in; logout works.
 
 ## Part 5: Database modeling
 
-- [ ] `docs/schema.json`: tables and the board JSON shape
+- [x] `docs/schema.json`: tables and the board JSON shape
   - `users(id INTEGER PK, username TEXT UNIQUE)`
   - `boards(id INTEGER PK, user_id INTEGER UNIQUE FK, data TEXT JSON, updated_at TEXT)`
   - `data` uses the frontend `BoardData` shape: `{columns: [{id, title, cardIds}], cards: {id: {id, title, details}}}`
-- [ ] `docs/DATABASE.md`: approach (stdlib `sqlite3`, create tables if missing, seed `user` and a default board on first access, whole-board read/write)
+- [x] `docs/DATABASE.md`: approach (stdlib `sqlite3`, create tables if missing, seed `user` and a default board on first access, whole-board read/write)
 - [ ] User signs off
 
 Success: user approves the schema.

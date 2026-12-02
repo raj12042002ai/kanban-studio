@@ -1,0 +1,22 @@
+{
+  "tables": {
+    "users": {
+      "id": "INTEGER PRIMARY KEY",
+      "username": "TEXT NOT NULL UNIQUE"
+    },
+    "boards": {
+      "id": "INTEGER PRIMARY KEY",
+      "user_id": "INTEGER NOT NULL UNIQUE REFERENCES users(id)",
+      "data": "TEXT NOT NULL (board JSON, see board_data)",
+      "updated_at": "TEXT NOT NULL (ISO 8601 UTC)"
+    }
+  },
+  "board_data": {
+    "columns": [
+      { "id": "col-backlog", "title": "Backlog", "cardIds": ["card-1"] }
+    ],
+    "cards": {
+      "card-1": { "id": "card-1", "title": "Card title", "details": "Card details" }
+    }
+  }
+}
