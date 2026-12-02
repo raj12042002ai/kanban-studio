@@ -2,6 +2,8 @@ import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "./tests",
+  // Tests share the user's board in the real database, so run them serially.
+  workers: 1,
   timeout: 60_000,
   expect: {
     timeout: 10_000,
