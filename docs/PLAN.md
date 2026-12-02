@@ -54,13 +54,13 @@ Success: `scripts/start` brings the app up; `http://localhost:8000` shows hello 
 
 ## Part 3: Add in Frontend
 
-- [ ] `next.config.ts`: `output: "export"`, `images.unoptimized`
-- [ ] Dockerfile stage 1: `node:24` runs `npm ci && npm run build`; stage 2 copies `frontend/out` into the backend static dir
-- [ ] FastAPI mounts the static export at `/` (after `/api` routes)
-- [ ] Add card editing: Edit button on a card switches to inline title/details inputs with Save/Cancel
-- [ ] Column rename commits on blur / Enter (local state while typing)
-- [ ] Playwright config: `baseURL` from env (default `http://127.0.0.1:8000`), no dev webServer when targeting the container
-- [ ] Script `scripts/test-frontend.sh` / `.ps1` to run unit and e2e tests in containers
+- [x] `next.config.ts`: `output: "export"`, `images.unoptimized`
+- [x] Dockerfile stage 1: `node:24` runs `npm ci && npm run build`; stage 2 copies `frontend/out` into the backend static dir
+- [x] FastAPI mounts the static export at `/` (after `/api` routes)
+- [x] Add card editing: Edit button on a card switches to inline title/details inputs with Save/Cancel
+- [x] Column rename commits on blur / Enter (local state while typing)
+- [x] Playwright config: `baseURL` from env (default `http://127.0.0.1:8000`), no dev webServer when targeting the container
+- [x] Script `scripts/test-frontend.sh` / `.ps1` to run unit and e2e tests in containers
 
 Tests: existing unit tests pass; new unit tests for card edit and rename-on-blur; e2e for load, add, edit, delete, drag, rename against the container.
 Success: `http://localhost:8000/` shows the Kanban board from the container; all frontend tests pass.

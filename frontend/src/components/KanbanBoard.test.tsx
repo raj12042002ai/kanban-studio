@@ -10,13 +10,61 @@ describe("KanbanBoard", () => {
     expect(screen.getAllByTestId(/column-/i)).toHaveLength(5);
   });
 
-  it("renames a column", async () => {
+  it("renames a column on blur", async () => {
     render(<KanbanBoard />);
     const column = getFirstColumn();
     const input = within(column).getByLabelText("Column title");
     await userEvent.clear(input);
     await userEvent.type(input, "New Name");
     expect(input).toHaveValue("New Name");
+    expect(screen.queryByText("New Name", { selector: "div" })).toBeNull();
+    await userEvent.tab();
+    expect(screen.getByText("New Name", { selector: "div" })).toBeInTheDocument();
+  });
+
+  it("renames a column on Enter", async () => {
+    render(<KanbanBoard />);
+    const input = within(getFirstColumn()).getByLabelText("Column title");
+    await userEvent.clear(input);
+    await userEvent.type(input, "Ideas{Enter}");
+    expect(screen.getByText("Ideas", { selector: "div" })).toBeInTheDocument();
+  });
+
+  it("restores the title when cleared", async () => {
+    render(<KanbanBoard />);
+    const input = within(getFirstColumn()).getByLabelText("Column title");
+    await userEvent.clear(input);
+    await userEvent.tab();
+    expect(input).toHaveValue("Backlog");
+  });
+
+  it("edits a card", async () => {
+    render(<KanbanBoard />);
+    const column = getFirstColumn();
+    await userEvent.click(
+      within(column).getByRole("button", { name: "Edit Align roadmap themes" })
+    );
+    const title = within(column).getByLabelText("Edit title");
+    const details = within(column).getByLabelText("Edit details");
+    await userEvent.clear(title);
+    await userEvent.type(title, "Updated title");
+    await userEvent.clear(details);
+    await userEvent.type(details, "Updated details");
+    await userEvent.click(within(column).getByRole("button", { name: "Save" }));
+    expect(within(column).getByText("Updated title")).toBeInTheDocument();
+    expect(within(column).getByText("Updated details")).toBeInTheDocument();
+    expect(within(column).queryByText("Align roadmap themes")).toBeNull();
+  });
+
+  it("cancels a card edit", async () => {
+    render(<KanbanBoard />);
+    const column = getFirstColumn();
+    await userEvent.click(
+      within(column).getByRole("button", { name: "Edit Align roadmap themes" })
+    );
+    await userEvent.type(within(column).getByLabelText("Edit title"), " changed");
+    await userEvent.click(within(column).getByRole("button", { name: "Cancel" }));
+    expect(within(column).getByText("Align roadmap themes")).toBeInTheDocument();
   });
 
   it("adds and removes a card", async () => {

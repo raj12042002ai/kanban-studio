@@ -1,6 +1,6 @@
 # Frontend
 
-NextJS 16 (App Router), React 19, TypeScript, Tailwind CSS 4. Drag and drop via `@dnd-kit`. Currently a frontend-only demo: board state lives in React state and resets on reload.
+NextJS 16 (App Router), React 19, TypeScript, Tailwind CSS 4. Drag and drop via `@dnd-kit`. Built as a static export (`output: "export"`) in the Docker build and served by FastAPI at `/`. Board state currently lives in React state and resets on reload.
 
 ## Structure
 
@@ -8,9 +8,9 @@ NextJS 16 (App Router), React 19, TypeScript, Tailwind CSS 4. Drag and drop via 
 - `src/app/page.tsx` - renders `KanbanBoard` at `/`
 - `src/app/globals.css` - Tailwind import and color tokens as CSS variables (`--accent-yellow`, `--primary-blue`, `--secondary-purple`, `--navy-dark`, `--gray-text`, plus surface/stroke/shadow)
 - `src/lib/kanban.ts` - data types (`Card`, `Column`, `BoardData`), `initialData` (5 columns, 8 cards), `moveCard` (pure reorder/move logic), `createId`
-- `src/components/KanbanBoard.tsx` - owns board state; handles drag start/end, column rename, add card, delete card; renders header, columns and `DragOverlay`
-- `src/components/KanbanColumn.tsx` - droppable column with inline-editable title input, sortable card list, empty-state placeholder, `NewCardForm`
-- `src/components/KanbanCard.tsx` - sortable card showing title and details, with a Remove button
+- `src/components/KanbanBoard.tsx` - owns board state; handles drag start/end, column rename, add, edit and delete card; renders header, columns and `DragOverlay`
+- `src/components/KanbanColumn.tsx` - droppable column with an editable title (committed on blur or Enter; empty reverts), sortable card list, empty-state placeholder, `NewCardForm`
+- `src/components/KanbanCard.tsx` - sortable card with Edit (inline title/details form, drag disabled while editing) and Remove buttons. dnd-kit `attributes` are not applied: only pointer dragging is used, and they made the card a `role=button` wrapping other buttons
 - `src/components/KanbanCardPreview.tsx` - static card used inside the drag overlay
 - `src/components/NewCardForm.tsx` - collapsible form to add a card (title required, details optional)
 
@@ -24,15 +24,15 @@ Column order is the `columns` array order; card order is each column's `cardIds`
 
 ## Tests
 
-- Unit (Vitest + Testing Library, jsdom): `src/lib/kanban.test.ts` (`moveCard`), `src/components/KanbanBoard.test.tsx` (render, rename, add/remove card). Run `npm run test:unit`.
-- E2E (Playwright, Chromium): `tests/kanban.spec.ts` (load, add card, drag card between columns). Starts `next dev` on port 3000. Run `npm run test:e2e`.
+- Unit (Vitest + Testing Library, jsdom): `src/lib/kanban.test.ts` (`moveCard`), `src/components/KanbanBoard.test.tsx` (render, rename, add/edit/remove card).
+- E2E (Playwright, Chromium): `tests/kanban.spec.ts` (load, add, edit, delete, drag, rename). Targets `BASE_URL` (default `http://127.0.0.1:8000`), i.e. the running container.
+- Run both in Docker with `scripts/test-frontend.ps1` / `.sh` (app must be running).
 
 ## Test hooks
 
 - `data-testid="column-<columnId>"` on columns, `data-testid="card-<cardId>"` on cards
-- Column title input has `aria-label="Column title"`; delete button has `aria-label="Delete <title>"`
+- Column title input has `aria-label="Column title"`; card buttons have `aria-label="Edit <title>"` / `"Delete <title>"`; edit inputs `"Edit title"` / `"Edit details"`
 
 ## Known gaps vs requirements
 
-- Cards cannot be edited (only added and removed)
 - No persistence, no sign in, no AI chat

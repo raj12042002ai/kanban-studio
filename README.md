@@ -21,3 +21,12 @@ Windows (PowerShell):
 ```
 
 App: http://localhost:8000
+
+## Tests
+
+With the app running:
+
+```sh
+docker exec pm uv run pytest
+./scripts/test-frontend.sh   # or .\scripts\test-frontend.ps1
+```

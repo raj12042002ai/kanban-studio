@@ -1,15 +1,3 @@
-# Kanban Studio
+# Kanban Studio frontend
 
-## Run
-
-```bash
-npm install
-npm run dev
-```
-
-## Tests
-
-```bash
-npm run test:unit
-npm run test:e2e
-```
+Built and served from the Docker image; see the root README. Tests: `scripts/test-frontend.ps1` / `.sh`.

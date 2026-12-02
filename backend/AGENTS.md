@@ -3,7 +3,7 @@
 FastAPI app managed with uv (Python 3.13). Runs in Docker on port 8000.
 
 - `app/main.py` - FastAPI app. `/api/*` routes, then the static site mounted at `/`.
-- `app/static/` - static files served at `/` (placeholder hello world page for now; replaced by the Next.js export in Part 3)
+- `app/static/` - the Next.js static export, copied in during the Docker build (not in git)
 - `tests/` - pytest tests using FastAPI `TestClient`
 
 ## Routes
