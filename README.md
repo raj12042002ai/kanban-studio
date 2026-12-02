@@ -1,0 +1,23 @@
+# Kanban Studio
+
+Project management app: Next.js frontend, FastAPI backend, SQLite, AI chat via OpenRouter. Runs in Docker.
+
+Requires Docker and a `.env` file in the project root with `OPENROUTER_API_KEY`.
+
+## Run
+
+Mac / Linux:
+
+```sh
+./scripts/start.sh
+./scripts/stop.sh
+```
+
+Windows (PowerShell):
+
+```powershell
+.\scripts\start.ps1
+.\scripts\stop.ps1
+```
+
+App: http://localhost:8000

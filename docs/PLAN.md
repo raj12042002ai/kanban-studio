@@ -35,19 +35,19 @@ docs/               PLAN.md, DATABASE.md, schema.json
 - [x] Review existing frontend code
 - [x] Write `frontend/AGENTS.md` describing the existing code
 - [x] Expand this plan with substeps, tests and success criteria
-- [ ] User reviews and approves the plan
+- [x] User reviews and approves the plan
 
 Success: user approves this document.
 
 ## Part 2: Scaffolding
 
-- [ ] `backend/` uv project (`pyproject.toml`, `uv.lock`) with FastAPI, uvicorn; pytest + httpx as dev deps
-- [ ] `backend/app/main.py`: `GET /api/health` returns `{"status": "ok"}`; serves a placeholder `static/index.html` at `/` that calls `/api/health` and shows the result
-- [ ] `Dockerfile` (python + uv, `uv sync --frozen`, uvicorn on port 8000)
-- [ ] `scripts/start.sh`, `scripts/stop.sh`, `scripts/start.ps1`, `scripts/stop.ps1`: build image, run container `pm` with `--env-file .env`, data volume, port 8000; stop removes the container
-- [ ] `.dockerignore`; add `frontend/test-results/` to `.gitignore`
-- [ ] Update `backend/AGENTS.md` and `scripts/AGENTS.md`
-- [ ] Minimal root `README.md` (how to start/stop)
+- [x] `backend/` uv project (`pyproject.toml`, `uv.lock`) with FastAPI, uvicorn; pytest + httpx as dev deps
+- [x] `backend/app/main.py`: `GET /api/health` returns `{"status": "ok"}`; serves a placeholder `static/index.html` at `/` that calls `/api/health` and shows the result
+- [x] `Dockerfile` (python + uv, `uv sync --frozen`, uvicorn on port 8000)
+- [x] `scripts/start.sh`, `scripts/stop.sh`, `scripts/start.ps1`, `scripts/stop.ps1`: build image, run container `pm` with `--env-file .env`, data volume, port 8000; stop removes the container
+- [x] `.dockerignore`; add `frontend/test-results/` to `.gitignore`
+- [x] Update `backend/AGENTS.md` and `scripts/AGENTS.md`
+- [x] Minimal root `README.md` (how to start/stop)
 
 Tests: pytest for `/api/health` and `/` returning HTML.
 Success: `scripts/start` brings the app up; `http://localhost:8000` shows hello world and the API call result; `scripts/stop` stops it; pytest passes in the container.
