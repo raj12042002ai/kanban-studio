@@ -80,15 +80,15 @@ Success: board is only reachable after signing in; logout works.
   - `boards(id INTEGER PK, user_id INTEGER UNIQUE FK, data TEXT JSON, updated_at TEXT)`
   - `data` uses the frontend `BoardData` shape: `{columns: [{id, title, cardIds}], cards: {id: {id, title, details}}}`
 - [x] `docs/DATABASE.md`: approach (stdlib `sqlite3`, create tables if missing, seed `user` and a default board on first access, whole-board read/write)
-- [ ] User signs off
+- [x] User signs off
 
 Success: user approves the schema.
 
 ## Part 6: Backend
 
-- [ ] `backend/app/db.py`: init DB on startup, `get_board(username)`, `save_board(username, board)`; creates user and default board if missing
-- [ ] Pydantic models for `Board`, `Column`, `Card`; validate that every `cardId` exists in `cards` and appears in exactly one column, and that there are 5 columns
-- [ ] `GET /api/board` and `PUT /api/board` (full board), both require session
+- [x] `backend/app/db.py`: init DB on startup, `get_board(username)`, `save_board(username, board)`; creates user and default board if missing
+- [x] Pydantic models for `Board`, `Column`, `Card`; validate that every `cardId` exists in `cards` and appears in exactly one column, and that there are 5 columns
+- [x] `GET /api/board` and `PUT /api/board` (full board), both require session
 
 Tests (pytest, temp DB per test): DB file created when missing; default board returned for a new user; PUT then GET round-trips; invalid boards rejected with 422; unauthenticated requests get 401; data persists across app restarts (same DB file).
 Success: all backend tests pass in the container.

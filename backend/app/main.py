@@ -6,6 +6,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.middleware.sessions import SessionMiddleware
 
+from app import db
+from app.board import Board
+
 STATIC_DIR = Path(__file__).parent / "static"
 USERNAME = "user"
 PASSWORD = "password"
@@ -50,6 +53,17 @@ def logout(request: Request):
 @app.get("/api/me")
 def me(username: str = Depends(current_user)):
     return {"username": username}
+
+
+@app.get("/api/board")
+def read_board(username: str = Depends(current_user)) -> Board:
+    return db.get_board(username)
+
+
+@app.put("/api/board")
+def write_board(board: Board, username: str = Depends(current_user)) -> Board:
+    db.save_board(username, board)
+    return board
 
 
 app.mount("/", StaticFiles(directory=STATIC_DIR, html=True), name="static")
