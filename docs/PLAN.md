@@ -5,7 +5,7 @@
 - Next.js is built as a static export (`output: "export"`) in a Node build stage of a multi-stage Dockerfile; FastAPI serves the files at `/`.
 - Sign in: backend checks hardcoded `user` / `password` and sets a signed session cookie (Starlette `SessionMiddleware`). All `/api` routes except login require the session.
 - Database: SQLite file at `/app/data/app.db` (Docker volume), created on startup if missing. Each user's board is stored as one JSON document in a `boards` table.
-- AI: OpenRouter via the `openai` Python SDK, model `openai/gpt-oss-120b`. The model returns Structured Outputs: a reply plus an optional list of card operations (create / update / move / delete). The backend validates and applies the operations, saves, and returns the reply and the full updated board.
+- AI: Google Gemini via its OpenAI-compatible endpoint and the `openai` Python SDK, model `gemini-flash-lite-latest` (changed from OpenRouter at the user's request). The model returns Structured Outputs: a reply plus an optional list of card operations (create / update / move / delete). The backend validates and applies the operations, saves, and returns the reply and the full updated board.
 - Chat history is kept in frontend state only and sent with each request (it resets on reload).
 - Column renames are saved when the field loses focus or Enter is pressed, not on every keystroke.
 - Card editing (title and details) is added to the frontend.
@@ -104,8 +104,8 @@ Success: the board is persistent per user.
 
 ## Part 8: AI connectivity
 
-- [ ] Add `openai` dependency; `backend/app/ai.py` creates a client with `base_url=https://openrouter.ai/api/v1` and `OPENROUTER_API_KEY`
-- [ ] Temporary route `POST /api/ai/test` that asks "What is 2+2?" and returns the answer
+- [x] Add `openai` dependency; `backend/app/ai.py` creates a client with the Gemini OpenAI-compatible `base_url` and `GEMINI_API_KEY`
+- [x] Temporary route `POST /api/ai/test` that asks "What is 2+2?" and returns the answer
 
 Tests: pytest with a mocked client for the route; one live test (marked, run manually in the container) asserting the answer contains "4".
 Success: the live call returns 4 from the container.

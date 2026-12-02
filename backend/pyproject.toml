@@ -6,6 +6,7 @@ dependencies = [
     "fastapi",
     "uvicorn[standard]",
     "itsdangerous",
+    "openai",
 ]
 
 [dependency-groups]
@@ -16,3 +17,5 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+markers = ["live: calls the real OpenRouter API (run with -m live)"]
+addopts = "-m 'not live'"

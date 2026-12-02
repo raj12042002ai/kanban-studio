@@ -2,7 +2,7 @@
 
 Project management app: Next.js frontend, FastAPI backend, SQLite, AI chat via OpenRouter. Runs in Docker.
 
-Requires Docker and a `.env` file in the project root with `OPENROUTER_API_KEY`.
+Requires Docker and a `.env` file in the project root with `GEMINI_API_KEY`.
 
 ## Run
 
