@@ -123,9 +123,9 @@ Success: chat requests change the stored board correctly.
 
 ## Part 10: AI chat sidebar
 
-- [ ] `ChatSidebar` component: message list, input, send button (purple), loading indicator; collapsible on the right of the board
-- [ ] On response, append the reply and replace board state with the returned board
-- [ ] Styling matches the color scheme
+- [x] `ChatSidebar` component: message list, input, send button (purple), loading indicator; collapsible on the right of the board
+- [x] On response, append the reply and replace board state with the returned board
+- [x] Styling matches the color scheme
 
 Tests: unit tests with mocked `/api/chat` (sends message and history, renders reply, updates board). E2E with route interception for a deterministic board update; one live e2e run manually.
 Success: a user can ask the AI to create, edit, move or delete cards and the board updates without reloading.

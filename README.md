@@ -30,3 +30,5 @@ With the app running (e2e tests reset the `user` board to the sample data):
 docker exec pm uv run pytest
 ./scripts/test-frontend.sh   # or .\scripts\test-frontend.ps1
 ```
+
+Live AI tests: `docker exec pm uv run pytest -m live`, and set `LIVE_AI=1` before the frontend test script.
